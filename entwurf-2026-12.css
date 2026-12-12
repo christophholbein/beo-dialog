@@ -1,0 +1,261 @@
+/* ==========================================================
+   beo-dialog · Entwurf 12/2026 · eigenes Stylesheet
+   (die veröffentlichte index.html nutzt weiter style.css)
+   ========================================================== */
+
+:root {
+  /* Farben aus dem Logo */
+  --orange: #C1622C;        /* Logo-Punkt: Flächen, Linien, große Schrift */
+  --orange-ink: #A9521F;    /* Orange für Text und Knöpfe (lesbar auf Weiß) */
+  --orange-ink-dark: #8F4519;
+  --grau-logo: #606A6B;     /* Schriftfarbe des Logos */
+  --anthrazit: #2F3536;     /* Überschriften, dunkle Flächen */
+  --text: #3D4344;
+  --text-leise: #6B7273;
+  --weiss: #FFFFFF;
+  --papier: #FAF8F5;
+  --sand: #F1ECE5;          /* nimmt den Wandton der Fotos auf */
+  --linie: #E4DDD3;
+
+  --serif: 'Source Serif 4', Georgia, serif;
+  --sans: 'Work Sans', -apple-system, 'Segoe UI', sans-serif;
+
+  --breite: 1180px;
+  --text-breite: 40rem;
+  --nav-hoehe: 84px;
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html { scroll-behavior: smooth; scroll-padding-top: calc(var(--nav-hoehe) + 16px); }
+body {
+  font-family: var(--sans);
+  font-size: 1.125rem;
+  line-height: 1.65;
+  color: var(--text);
+  background: var(--papier);
+  -webkit-font-smoothing: antialiased;
+}
+img { display: block; max-width: 100%; height: auto; }
+a { color: var(--orange-ink); }
+a:hover { color: var(--orange-ink-dark); }
+:focus-visible { outline: 3px solid var(--orange); outline-offset: 3px; }
+
+.skip-link { position: absolute; left: -9999px; top: 0; background: var(--anthrazit); color: #fff; padding: .6rem 1.2rem; z-index: 500; }
+.skip-link:focus { left: 1rem; top: 1rem; }
+
+.innen { max-width: var(--breite); margin: 0 auto; padding: 0 2rem; }
+
+/* ---------- Entwurfshinweis ---------- */
+.entwurf-hinweis {
+  background: var(--anthrazit); color: rgba(255,255,255,.85);
+  font-size: .8rem; text-align: center; padding: .35rem 1rem;
+}
+.entwurf-notiz { font-style: italic; color: var(--text-leise); }
+
+/* ---------- Navigation ---------- */
+.kopf {
+  position: sticky; top: 0; z-index: 200;
+  background: rgba(250,248,245,.96);
+  backdrop-filter: blur(8px);
+  border-bottom: 1px solid transparent;
+  transition: border-color .2s, box-shadow .2s;
+}
+.kopf.gescrollt { border-bottom-color: var(--linie); box-shadow: 0 2px 14px rgba(47,53,54,.06); }
+.kopf .innen {
+  height: var(--nav-hoehe);
+  display: flex; align-items: center; justify-content: space-between; gap: 2rem;
+}
+.logo { flex-shrink: 0; line-height: 0; }
+.logo img { height: 60px; width: auto; }
+
+.nav-links { display: flex; align-items: center; gap: .25rem; list-style: none; }
+.nav-links a {
+  display: block; padding: .45rem .7rem;
+  font-size: .9rem; font-weight: 500; color: var(--anthrazit);
+  text-decoration: none; white-space: nowrap;
+  border-bottom: 2px solid transparent;
+  transition: color .2s, border-color .2s;
+}
+.nav-links a:hover { color: var(--orange-ink); }
+.nav-links a.aktuell { border-bottom-color: var(--orange); }
+.nav-links .nav-kontakt {
+  margin-left: .6rem; padding: .5rem 1.1rem;
+  border: 1.5px solid var(--orange-ink); border-radius: 999px; color: var(--orange-ink);
+}
+.nav-links .nav-kontakt:hover { background: var(--orange-ink); color: #fff; }
+
+.nav-toggle { display: none; background: none; border: 0; cursor: pointer; padding: .5rem; }
+.nav-toggle span { display: block; width: 26px; height: 2px; background: var(--anthrazit); margin: 6px 0; }
+
+/* ---------- Kopfbereich (Hero) ---------- */
+.hero { padding: 5.5rem 0 0; }
+.hero h1 {
+  font-family: var(--serif); font-weight: 400;
+  font-size: clamp(2.5rem, 5.4vw, 4.4rem);
+  line-height: 1.08; letter-spacing: -.01em;
+  color: var(--anthrazit);
+  max-width: 14em;
+}
+.hero h1 .punkt { color: var(--orange); }
+.hero-aktion { margin-top: 2.25rem; }
+.hero-bild { margin-top: 3.5rem; }
+.hero-bild img {
+  width: 100%; aspect-ratio: 3 / 1; object-fit: cover; object-position: center 30%;
+  border-radius: 4px;
+}
+
+.knopf {
+  display: inline-block; padding: .95rem 2rem;
+  background: var(--orange-ink); color: #fff;
+  font-weight: 500; font-size: 1rem; text-decoration: none;
+  border-radius: 999px; transition: background .2s;
+}
+.knopf:hover { background: var(--orange-ink-dark); color: #fff; }
+
+/* ---------- Drei Merkmale ---------- */
+.merkmale { padding: 5rem 0; }
+.merkmale-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 3rem; }
+.merkmal { border-top: 2px solid var(--orange); padding-top: 1.25rem; }
+.merkmal h2 {
+  font-family: var(--serif); font-weight: 600; font-size: 1.3rem;
+  color: var(--anthrazit); margin-bottom: .5rem; line-height: 1.3;
+}
+.merkmal p { font-size: 1rem; color: var(--text); }
+
+/* ---------- Angebote ---------- */
+.angebote-kopf { padding: 1rem 0 2.5rem; }
+.dachzeile {
+  font-size: .78rem; font-weight: 600; letter-spacing: .14em; text-transform: uppercase;
+  color: var(--orange-ink); margin-bottom: .9rem;
+}
+.angebote-kopf h2, .abschnitt-titel {
+  font-family: var(--serif); font-weight: 400; color: var(--anthrazit);
+  font-size: clamp(2rem, 3.6vw, 2.9rem); line-height: 1.15;
+}
+
+.angebot { padding: 4.5rem 0; border-top: 1px solid var(--linie); }
+.angebot.hell { background: var(--weiss); }
+.angebot-grid { display: grid; grid-template-columns: 5fr 7fr; gap: 4rem; align-items: start; }
+.angebot-titel { position: sticky; top: calc(var(--nav-hoehe) + 2rem); }
+.angebot-titel h2 {
+  font-family: var(--serif); font-weight: 400; color: var(--anthrazit);
+  font-size: clamp(1.75rem, 2.8vw, 2.25rem); line-height: 1.15;
+}
+.angebot-titel h2::after {
+  content: ''; display: block; width: 2.5rem; height: 2px; background: var(--orange); margin-top: 1.1rem;
+}
+.angebot-text { max-width: var(--text-breite); }
+.angebot-text p + p { margin-top: 1.1rem; }
+.liste { list-style: none; margin-top: 1.5rem; border-top: 1px solid var(--linie); }
+.liste li {
+  position: relative; padding: .75rem 0 .75rem 1.6rem;
+  border-bottom: 1px solid var(--linie); font-size: 1.02rem;
+}
+.liste li::before {
+  content: ''; position: absolute; left: 0; top: 1.4rem;
+  width: .75rem; height: 2px; background: var(--orange);
+}
+.angebot-text .liste + p { margin-top: 1.5rem; }
+.person-hinweis { font-size: 1rem; color: var(--text-leise); }
+.person-hinweis a { color: var(--orange-ink); }
+
+/* ---------- Gesprächsband ---------- */
+.gespraech { background: var(--sand); padding: 4.5rem 0; text-align: center; }
+.gespraech p.frage {
+  font-family: var(--serif); font-size: clamp(1.5rem, 2.6vw, 2rem); color: var(--anthrazit);
+  margin-bottom: 1.6rem; line-height: 1.3;
+}
+.gespraech p.hinweis { margin-top: 1rem; font-size: .95rem; color: var(--text-leise); }
+
+/* ---------- Über uns ---------- */
+.ueber-uns { padding: 6rem 0 5rem; background: var(--weiss); }
+.ueber-uns-kopf { margin-bottom: 2.5rem; }
+.ueber-uns-bild img { width: 100%; aspect-ratio: 16 / 8; object-fit: cover; object-position: center 72%; border-radius: 4px; }
+.ueber-uns-grid { display: grid; grid-template-columns: 5fr 7fr; gap: 4rem; margin-top: 3.5rem; }
+.ueber-uns-grid .leitsatz {
+  font-family: var(--serif); font-size: 1.5rem; line-height: 1.4; color: var(--anthrazit);
+}
+.ueber-uns-text { max-width: var(--text-breite); }
+.ueber-uns-text p + p { margin-top: 1.1rem; }
+
+.team { margin-top: 5rem; }
+.team h3 { font-family: var(--serif); font-weight: 400; font-size: 1.75rem; color: var(--anthrazit); margin-bottom: 2rem; }
+.team-grid { list-style: none; display: grid; grid-template-columns: repeat(4, 1fr); gap: 2rem; }
+.team-person { display: block; text-decoration: none; color: inherit; }
+.team-person .foto { overflow: hidden; border-radius: 4px; background: var(--sand); }
+.team-person img { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; transition: transform .5s ease; }
+.team-person:hover img { transform: scale(1.03); }
+.team-person .name {
+  display: block; margin-top: .9rem;
+  font-family: var(--serif); font-weight: 600; font-size: 1.15rem; color: var(--anthrazit); line-height: 1.3;
+}
+.team-person .mehr { display: block; font-size: .9rem; color: var(--orange-ink); margin-top: .15rem; }
+.team-person:hover .mehr { text-decoration: underline; }
+
+/* ---------- Kontakt ---------- */
+.kontakt { background: var(--anthrazit); color: rgba(255,255,255,.85); padding: 5.5rem 0; }
+.kontakt-grid { display: grid; grid-template-columns: 7fr 5fr; gap: 4rem; align-items: end; }
+.kontakt h2 {
+  font-family: var(--serif); font-weight: 400; color: #fff;
+  font-size: clamp(2rem, 3.6vw, 2.9rem); line-height: 1.15; margin-bottom: 2rem;
+}
+.kontakt .knopf { background: var(--orange); }
+.kontakt .knopf:hover { background: var(--orange-ink); }
+.kontakt address { font-style: normal; font-size: 1rem; line-height: 1.8; }
+.kontakt address strong { color: #fff; font-weight: 500; }
+.kontakt address a { color: #fff; }
+
+footer { background: #262B2C; color: rgba(255,255,255,.6); padding: 2rem 0; font-size: .88rem; }
+footer .innen { display: flex; justify-content: space-between; align-items: center; gap: 1.5rem; flex-wrap: wrap; }
+footer img { height: 38px; width: auto; }
+footer a { color: rgba(255,255,255,.75); text-decoration: none; margin-left: 1.5rem; }
+footer a:hover { color: #fff; }
+
+/* ---------- Bewegung zurückhaltend ---------- */
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  * { transition: none !important; }
+}
+
+/* ---------- Tablet ---------- */
+@media (max-width: 1100px) {
+  .nav-toggle { display: block; }
+  .nav-links {
+    display: none; position: absolute; top: 100%; left: 0; right: 0;
+    flex-direction: column; align-items: stretch; gap: 0;
+    background: var(--papier); padding: .5rem 2rem 1.5rem;
+    border-bottom: 1px solid var(--linie); box-shadow: 0 12px 24px rgba(47,53,54,.08);
+  }
+  .nav-links.offen { display: flex; }
+  .nav-links a { padding: .85rem 0; font-size: 1.05rem; border-bottom: 1px solid var(--linie); }
+  .nav-links a.aktuell { border-bottom-color: var(--linie); color: var(--orange-ink); }
+  .nav-links .nav-kontakt { margin: 1rem 0 0; text-align: center; border-radius: 999px; border: 1.5px solid var(--orange-ink); }
+  .angebot-grid, .ueber-uns-grid, .kontakt-grid { grid-template-columns: 1fr; gap: 1.75rem; }
+  .angebot-titel { position: static; }
+  .team-grid { grid-template-columns: repeat(2, 1fr); }
+}
+
+/* ---------- Mobil ---------- */
+@media (max-width: 680px) {
+  :root { --nav-hoehe: 68px; }
+  body { font-size: 1.0625rem; }
+  .innen { padding: 0 1.25rem; }
+  .logo img { height: 44px; }
+  .nav-links { padding: .5rem 1.25rem 1.5rem; }
+  .hero { padding-top: 3rem; }
+  .hero-bild { margin-top: 2.5rem; }
+  .hero-bild img { aspect-ratio: 2 / 1; object-position: center 30%; }
+  .merkmale { padding: 3.5rem 0; }
+  .merkmale-grid { grid-template-columns: 1fr; gap: 2rem; }
+  .angebot { padding: 3.25rem 0; }
+  .ueber-uns { padding: 4rem 0; }
+  .ueber-uns-bild img { aspect-ratio: 4 / 3; }
+  .team-grid { gap: 1.25rem; }
+  .team-person .name { font-size: 1rem; }
+  footer a { margin: 0 1.25rem 0 0; }
+}
+
+/* Drittes Merkmal: mittig unter den beiden anderen (Rückmeldung 12.12.2026) */
+.merkmale-grid { grid-template-columns: repeat(2, 1fr); }
+.merkmal-mitte { grid-column: 1 / -1; text-align: center; max-width: 38rem; margin: 0 auto; }
+@media (max-width: 680px) { .merkmale-grid { grid-template-columns: 1fr; } .merkmal-mitte { text-align: left; } }

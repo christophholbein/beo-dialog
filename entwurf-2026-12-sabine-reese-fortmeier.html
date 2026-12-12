@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Entwurf 12/2026 · Sabine Reese-Fortmeier – beo-dialog</title>
+  <meta name="robots" content="noindex, nofollow">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&family=Work+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="entwurf-2026-12.css">
+</head>
+<body>
+
+<a href="#main" class="skip-link">Zum Inhalt springen</a>
+
+<p class="entwurf-hinweis">Interner Entwurf, Stand 12.12.2026 – nicht die veröffentlichte Seite.</p>
+
+<header class="kopf">
+  <div class="innen">
+    <a href="entwurf-2026-12.html" class="logo"><img src="bilder/2026/logo-beo-dialog.png" alt="beo-dialog – zur Startseite" width="490" height="309"></a>
+    <nav aria-label="Hauptnavigation">
+      <button class="nav-toggle" aria-label="Menü öffnen" aria-expanded="false" aria-controls="nav-links"><span></span><span></span><span></span></button>
+      <ul class="nav-links" id="nav-links">
+        <li><a href="entwurf-2026-12.html#supervision-coaching">Supervision &amp; Coaching</a></li>
+        <li><a href="entwurf-2026-12.html#teamentwicklung">Teamentwicklung</a></li>
+        <li><a href="entwurf-2026-12.html#organisationsberatung">Organisationsberatung</a></li>
+        <li><a href="entwurf-2026-12.html#training">Training</a></li>
+        <li><a href="entwurf-2026-12.html#tzi-soziokratie">TZI &amp; Soziokratie</a></li>
+        <li><a href="entwurf-2026-12.html#ueber-uns">Über uns</a></li>
+        <li><a href="entwurf-2026-12.html#kontakt" class="nav-kontakt">Kontakt</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main id="main" class="profil">
+  <div class="innen profil-innen">
+    <a href="entwurf-2026-12.html#ueber-uns" class="zurueck">← Zurück zur Übersicht</a>
+
+    <div class="profile-hero">
+      <div class="profile-photo">
+        <img src="bilder/2026/sabine.jpg" width="800" height="1000" alt="Sabine Reese-Fortmeier">
+      </div>
+      <div class="profile-intro">
+        <div class="profile-name">Sabine Reese-Fortmeier</div>
+        <div class="profile-claim">„Everything you can imagine is real, sagt Picasso. Ich arbeite mit Ihnen daran, was machbar ist, in die Realität umzusetzen."</div>
+        <div class="profile-contact-line">
+          <a href="mailto:srf@beo-dialog.de">srf@beo-dialog.de</a> · 0173 28 11 980
+        </div>
+      </div>
+    </div>
+
+    <p>Bereits zu Beginn meines Berufslebens übernahm ich Führungsverantwortung: Ich leitete als junge Diplom-Pädagogin eine Bildungsstätte. Da mir Bewegung Freude macht und Stillstand mir ein Graus ist, suchte ich mir ab Ende der 1980er Jahre neue Herausforderungen. Heute bin ich als Coach, Supervisorin (DGSv), Lehrsupervisorin, Trainerin und Ausbilderin für Gruppendynamik (DGGO) und Organisationsberaterin unterwegs.</p>
+    <p>Bald merkte ich, dass ich meine Kompetenzen als Beraterin am besten unabhängig und von außen einsetzen kann. Konsequenter Weise folgte 1993 der Schritt in die Selbstständigkeit. Ich berate Führungskräfte in Wirtschaftsunternehmen, Verbänden und Organisationen. Ob Einzelpersonen, Gruppen, Teams oder Organisationseinheiten im Beratungs-, Coaching- oder Trainigsprozess können Sie als Kunde einerseits auf meine Beziehungsstärke bauen und andererseits auf meine Fähigkeit, Distanz zu wahren.</p>
+    <p>Wenn nötig und gewünscht, verbinde ich Coaching auch ganz aktiv mit Bewegung. Beim Wandern lassen sich zum Beispiel wunderbar Arbeitszusammenhänge reflektieren. Probieren Sie es aus.</p>
+
+    <h2>Kundenkreis</h2>
+    <div class="branchen">
+      <span class="branche-tag">Energiewirtschaft</span>
+      <span class="branche-tag">Automobil</span>
+      <span class="branche-tag">Chemie</span>
+      <span class="branche-tag">Telekommunikation</span>
+      <span class="branche-tag">Ministerien</span>
+      <span class="branche-tag">Non-Profit-Organisationen</span>
+      <span class="branche-tag">Sparkassen</span>
+      <span class="branche-tag">Wohlfahrtsverbände</span>
+    </div>
+    <a class="subpage-cta" href="mailto:srf@beo-dialog.de">Kontakt aufnehmen</a>
+  
+  </div>
+</main>
+
+<footer>
+  <div class="innen">
+    <img src="bilder/2026/logo-beo-dialog-hell.png" alt="beo-dialog" width="490" height="309">
+    <p>© 2026 beo-dialog GbR <a href="#">Impressum</a><a href="#">Datenschutz</a></p>
+  </div>
+</footer>
+
+<script>
+const kopf = document.querySelector('.kopf');
+const toggle = document.querySelector('.nav-toggle');
+const links = document.getElementById('nav-links');
+toggle.addEventListener('click', () => {
+  const offen = links.classList.toggle('offen');
+  toggle.setAttribute('aria-expanded', offen);
+  toggle.setAttribute('aria-label', offen ? 'Menü schließen' : 'Menü öffnen');
+});
+links.querySelectorAll('a').forEach(a => a.addEventListener('click', () => {
+  links.classList.remove('offen');
+  toggle.setAttribute('aria-expanded', 'false');
+}));
+const schatten = () => kopf.classList.toggle('gescrollt', window.scrollY > 8);
+window.addEventListener('scroll', schatten, { passive: true }); schatten();
+
+// Aktiven Abschnitt in der Navigation markieren
+const anker = [...links.querySelectorAll('a[href^="#"]:not(.nav-kontakt)')];
+const ziele = anker.map(a => document.querySelector(a.getAttribute('href'))).filter(Boolean);
+if ('IntersectionObserver' in window) {
+  const beob = new IntersectionObserver(eintraege => {
+    eintraege.forEach(e => {
+      if (!e.isIntersecting) return;
+      anker.forEach(a => a.classList.toggle('aktuell', a.getAttribute('href') === '#' + e.target.id));
+    });
+  }, { rootMargin: '-45% 0px -50% 0px' });
+  ziele.forEach(z => beob.observe(z));
+}
+</script>
+</body>
+</html>

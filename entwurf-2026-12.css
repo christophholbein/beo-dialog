@@ -259,3 +259,44 @@ footer a:hover { color: #fff; }
 .merkmale-grid { grid-template-columns: repeat(2, 1fr); }
 .merkmal-mitte { grid-column: 1 / -1; text-align: center; max-width: 38rem; margin: 0 auto; }
 @media (max-width: 680px) { .merkmale-grid { grid-template-columns: 1fr; } .merkmal-mitte { text-align: left; } }
+
+/* ---------- Personenseiten ---------- */
+.profil { padding: 3rem 0 5rem; }
+.profil-innen { max-width: 1040px; }
+.zurueck { display: inline-block; font-size: .95rem; color: var(--text-leise); text-decoration: none; margin-bottom: 2.5rem; }
+.zurueck:hover { color: var(--orange-ink); }
+.profile-hero { display: grid; grid-template-columns: 5fr 7fr; gap: 4rem; align-items: center; margin-bottom: 4rem; }
+.profile-photo { overflow: hidden; border-radius: 4px; background: var(--sand); }
+.profile-photo img { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; }
+.profile-name {
+  font-family: var(--serif); font-weight: 400; color: var(--anthrazit);
+  font-size: clamp(2.2rem, 4.4vw, 3.4rem); line-height: 1.1; margin-bottom: 1.2rem;
+}
+.profile-name::after { content: ''; display: block; width: 2.5rem; height: 2px; background: var(--orange); margin-top: 1.1rem; }
+.profile-claim { font-family: var(--serif); font-size: 1.3rem; line-height: 1.45; color: var(--text); margin-bottom: 1.5rem; }
+.profile-contact-line { font-size: 1rem; color: var(--text-leise); }
+.profil-innen > p, .profil-innen > h2, .profil-innen > ul, .profil-innen > .branchen { max-width: var(--text-breite); margin-left: calc(41.66% + 1.33rem); }
+.profil-innen > p + p { margin-top: 1.1rem; }
+.profil-innen > h2 {
+  font-family: var(--serif); font-weight: 400; color: var(--anthrazit);
+  font-size: 1.6rem; margin-top: 3rem; margin-bottom: 1rem;
+}
+.vita-list { list-style: none; border-top: 1px solid var(--linie); }
+.vita-list li { position: relative; padding: .7rem 0 .7rem 1.6rem; border-bottom: 1px solid var(--linie); font-size: 1rem; }
+.vita-list li::before { content: ''; position: absolute; left: 0; top: 1.35rem; width: .75rem; height: 2px; background: var(--orange); }
+.branchen { display: flex; flex-wrap: wrap; gap: .5rem; }
+.branche-tag { background: var(--sand); color: var(--text); padding: .35rem .85rem; border-radius: 999px; font-size: .9rem; }
+.subpage-cta {
+  display: inline-block; margin-top: 3rem; margin-left: calc(41.66% + 1.33rem);
+  padding: .95rem 2rem; background: var(--orange-ink); color: #fff; text-decoration: none;
+  font-weight: 500; border-radius: 999px;
+}
+.subpage-cta:hover { background: var(--orange-ink-dark); color: #fff; }
+@media (max-width: 1100px) {
+  .profile-hero { grid-template-columns: 1fr 1fr; gap: 2.5rem; }
+  .profil-innen > p, .profil-innen > h2, .profil-innen > ul, .profil-innen > .branchen, .subpage-cta { margin-left: 0; }
+}
+@media (max-width: 680px) {
+  .profile-hero { grid-template-columns: 1fr; gap: 1.75rem; margin-bottom: 2.5rem; }
+  .profile-photo { max-width: 22rem; }
+}

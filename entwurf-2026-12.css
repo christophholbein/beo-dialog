@@ -275,7 +275,7 @@ footer a:hover { color: #fff; }
 .profile-name::after { content: ''; display: block; width: 2.5rem; height: 2px; background: var(--orange); margin-top: 1.1rem; }
 .profile-claim { font-family: var(--serif); font-size: 1.3rem; line-height: 1.45; color: var(--text); margin-bottom: 1.5rem; }
 .profile-contact-line { font-size: 1rem; color: var(--text-leise); }
-.profil-innen > p, .profil-innen > h2, .profil-innen > ul, .profil-innen > .branchen { max-width: var(--text-breite); margin-left: calc(41.66% + 1.33rem); }
+.profil-innen > p, .profil-innen > h2, .profil-innen > ul, .profil-innen > .branchen { max-width: var(--text-breite); margin-left: calc((100% - 4rem) * 5 / 12 + 4rem); }
 .profil-innen > p + p { margin-top: 1.1rem; }
 .profil-innen > h2 {
   font-family: var(--serif); font-weight: 400; color: var(--anthrazit);
@@ -287,7 +287,7 @@ footer a:hover { color: #fff; }
 .branchen { display: flex; flex-wrap: wrap; gap: .5rem; }
 .branche-tag { background: var(--sand); color: var(--text); padding: .35rem .85rem; border-radius: 999px; font-size: .9rem; }
 .subpage-cta {
-  display: inline-block; margin-top: 3rem; margin-left: calc(41.66% + 1.33rem);
+  display: inline-block; margin-top: 3rem; margin-left: calc((100% - 4rem) * 5 / 12 + 4rem);
   padding: .95rem 2rem; background: var(--orange-ink); color: #fff; text-decoration: none;
   font-weight: 500; border-radius: 999px;
 }
@@ -300,3 +300,28 @@ footer a:hover { color: #fff; }
   .profile-hero { grid-template-columns: 1fr; gap: 1.75rem; margin-bottom: 2.5rem; }
   .profile-photo { max-width: 22rem; }
 }
+
+/* ---------- Schmale Bildschirme: nichts darf seitlich überlaufen ---------- */
+html, body { overflow-x: clip; }
+.angebot-grid > *, .ueber-uns-grid > *, .kontakt-grid > *, .merkmale-grid > *, .profile-hero > *, .team-grid > li { min-width: 0; }
+h1, h2, h3, .profile-name, .leitsatz, .frage { overflow-wrap: break-word; hyphens: auto; -webkit-hyphens: auto; }
+p, li { overflow-wrap: break-word; }
+@media (max-width: 680px) { p, li { hyphens: auto; -webkit-hyphens: auto; } }
+.knopf { max-width: 100%; white-space: normal; text-align: center; }
+@media (max-width: 420px) {
+  .innen { padding: 0 1rem; }
+  .angebot-titel h2 { font-size: 1.6rem; }
+  .hero h1 { font-size: 2.1rem; }
+  .angebote-kopf h2, .abschnitt-titel, .kontakt h2 { font-size: 1.75rem; }
+  .profile-name { font-size: 2rem; }
+  .team-grid { grid-template-columns: 1fr 1fr; gap: 1rem; }
+  .team-person .name { font-size: .95rem; }
+  .nav-links .nav-kontakt { margin-left: 0; }
+}
+
+/* Anfrage-Link unter jedem Angebot */
+.angebot-text .anfrage { margin-top: 1.75rem; }
+.anfrage a { font-weight: 500; font-size: 1rem; color: var(--orange-ink); text-decoration: none; border-bottom: 1px solid transparent; transition: border-color .2s; }
+.anfrage a:hover { border-bottom-color: currentColor; }
+.anfrage a span { display: inline-block; transition: transform .2s; }
+.anfrage a:hover span { transform: translateX(3px); }

@@ -412,3 +412,12 @@ p, li { overflow-wrap: break-word; }
 .kontakt .knopf:hover { background: var(--sand); color: var(--anthrazit); }
 .knopf-linie:hover, .nav-links .nav-kontakt:hover { background: #FDEBDB; color: var(--anthrazit); }
 .knopf-linie:hover span { color: var(--orange); }
+
+/* Anfrage-Links: ruhig, aber vom Fließtext abgehoben (22.12.2026) */
+.anfrage a {
+  display: inline-block; padding: .6rem 1.25rem; border: 0; border-radius: 999px;
+  background: #E3E9F0; color: var(--anthrazit); font-weight: 600; font-size: 1rem; line-height: 1.35;
+  transition: background .2s;
+}
+.anfrage a:hover { background: #D0DAE5; color: var(--anthrazit); }
+.anfrage a span { color: var(--orange-ink); }

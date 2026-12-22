@@ -403,3 +403,12 @@ p, li { overflow-wrap: break-word; }
 @media (min-width: 1101px) { .nav-links a { padding-left: .55rem; padding-right: .55rem; } .kopf .innen { gap: 1.25rem; } }
 @media (min-width: 1101px) and (max-width: 1260px) { .nav-links a { font-size: .82rem; padding-left: .4rem; padding-right: .4rem; } .nav-links .nav-kontakt { margin-left: .3rem; padding-left: .9rem; padding-right: .9rem; } }
 .angebot-titel h2 { hyphens: manual; -webkit-hyphens: manual; }
+
+/* Knöpfe in den Logofarben, gut lesbar (22.12.2026): dunkles Logo-Blau mit weißer Schrift;
+   Orange bleibt Akzent. Auf dunklem Grund weißer Knopf. */
+.knopf, .subpage-cta { background: var(--anthrazit); color: #fff; }
+.knopf:hover, .subpage-cta:hover { background: var(--grau-logo); color: #fff; }
+.kontakt .knopf { background: #fff; color: var(--anthrazit); }
+.kontakt .knopf:hover { background: var(--sand); color: var(--anthrazit); }
+.knopf-linie:hover, .nav-links .nav-kontakt:hover { background: #FDEBDB; color: var(--anthrazit); }
+.knopf-linie:hover span { color: var(--orange); }

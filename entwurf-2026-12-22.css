@@ -343,8 +343,17 @@ p, li { overflow-wrap: break-word; }
    ========================================================== */
 .nav-links .nav-kontakt { font-weight: 500; }
 
-/* Mehrere Links unter Gruppendynamik sowie TZI und Soziokratie */
-.angebot-text .mehr-link + .anfrage { margin-top: .5rem; }
+/* Knöpfe zu den eigenen Seiten unter Gruppendynamik sowie TZI und Soziokratie */
+.mehr-knoepfe { display: flex; flex-wrap: wrap; gap: .85rem; margin-top: 2rem; }
+.knopf-linie {
+  display: inline-block; padding: .85rem 1.6rem; border: 2px solid var(--orange); border-radius: 999px;
+  background: var(--weiss); color: var(--anthrazit); font-weight: 600; font-size: 1.05rem; line-height: 1.3;
+  text-decoration: none; transition: background .2s;
+}
+.knopf-linie span { color: var(--orange); display: inline-block; transition: transform .2s; }
+.knopf-linie:hover { background: var(--orange); color: var(--anthrazit); }
+.knopf-linie:hover span { color: var(--anthrazit); transform: translateX(3px); }
+.angebot-text .mehr-knoepfe + .anfrage { margin-top: 1.25rem; }
 
 /* Über uns: drei Teile im selben Raster wie die Angebote */
 .ueber-teil { display: grid; grid-template-columns: 5fr 7fr; gap: 4rem; align-items: start; margin-top: 4rem; }

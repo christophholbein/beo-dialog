@@ -339,32 +339,12 @@ p, li { overflow-wrap: break-word; }
 .kopf { background: rgba(255,255,255,.96); }
 
 /* ==========================================================
-   Neu am 22.12.2026: Konzept-Karten, Über uns dreiteilig, Konzeptseiten
+   Neu am 22.12.2026: Über uns dreiteilig, Konzeptseiten
    ========================================================== */
 .nav-links .nav-kontakt { font-weight: 500; }
 
-.konzepte { padding: 5.5rem 0; background: var(--papier); border-top: 1px solid var(--linie); }
-.konzepte-kopf { max-width: 44rem; margin-bottom: 3rem; }
-.konzepte-kopf h2 {
-  font-family: var(--serif); font-weight: 400; color: var(--anthrazit);
-  font-size: clamp(1.75rem, 2.8vw, 2.25rem); line-height: 1.2;
-}
-.karten { list-style: none; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.75rem; }
-.karte {
-  height: 100%; display: flex; flex-direction: column;
-  padding: 2rem 1.75rem 1.75rem; background: var(--weiss);
-  border: 1px solid var(--linie); border-radius: 4px;
-  color: var(--text); text-decoration: none; transition: border-color .2s, box-shadow .2s;
-}
-.karte:hover { color: var(--text); border-color: var(--orange); box-shadow: 0 6px 24px rgba(43,58,76,.08); }
-.karte h3 {
-  font-family: var(--serif); font-weight: 600; font-size: 1.4rem; line-height: 1.25;
-  color: var(--anthrazit); margin-bottom: .9rem;
-}
-.karte p { font-size: 1.02rem; line-height: 1.6; }
-.karte .mehr { margin-top: auto; padding-top: 1.5rem; font-weight: 500; font-size: 1rem; color: var(--grau-logo); }
-.karte .mehr span { color: var(--orange); display: inline-block; transition: transform .2s; }
-.karte:hover .mehr span { transform: translateX(3px); }
+/* Mehrere Links unter Gruppendynamik sowie TZI und Soziokratie */
+.angebot-text .mehr-link + .anfrage { margin-top: .5rem; }
 
 /* Über uns: drei Teile im selben Raster wie die Angebote */
 .ueber-teil { display: grid; grid-template-columns: 5fr 7fr; gap: 4rem; align-items: start; margin-top: 4rem; }
@@ -376,7 +356,7 @@ p, li { overflow-wrap: break-word; }
 .team { margin-top: 3.5rem; }
 
 /* Konzeptseiten */
-.konzept { padding: 3rem 0 0; background: var(--weiss); }
+.konzept { padding: 3rem 0 3rem; background: var(--weiss); }
 .konzept-kopf { max-width: 52rem; margin-bottom: 1rem; }
 .konzept-kopf h1 {
   font-family: var(--serif); font-weight: 400; color: var(--anthrazit);
@@ -395,26 +375,22 @@ p, li { overflow-wrap: break-word; }
 .konzept-personen { list-style: none; display: flex; flex-wrap: wrap; gap: 1.5rem; margin-top: 1.5rem; }
 .konzept-personen .team-person { width: 10rem; }
 .konzept-personen .team-person .name { font-size: 1.02rem; margin-top: .7rem; }
-.weitere { background: var(--papier); padding: 4rem 0 5rem; border-top: 1px solid var(--linie); margin-top: 2rem; }
-.weitere h2 { font-family: var(--serif); font-weight: 400; font-size: 1.6rem; color: var(--anthrazit); margin-bottom: 1.75rem; }
-.weitere .karten { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 .entwurf-notiz { font-size: .95rem; }
 .profil-innen > h2.erste { margin-top: 0; }
 
 @media (max-width: 1100px) {
-  .karten { grid-template-columns: 1fr; }
   .ueber-teil, .konzept-teil { grid-template-columns: 1fr; gap: 1.25rem; }
   .ueber-teil { margin-top: 3rem; }
 }
 @media (max-width: 680px) {
-  .konzepte { padding: 3.5rem 0; }
-  .konzepte-kopf { margin-bottom: 2rem; }
-  .karten, .weitere .karten { grid-template-columns: 1fr; gap: 1.25rem; }
-  .karte { padding: 1.5rem 1.25rem; }
   .konzept-teil { padding: 2.25rem 0; }
   .konzept-personen .team-person { width: calc(50% - .75rem); }
 }
-.karte h3, .ueber-teil h3, .konzept-teil h2, .konzept-kopf h1 { hyphens: manual; -webkit-hyphens: manual; }
+.ueber-teil h3, .konzept-teil h2, .konzept-kopf h1 { hyphens: manual; -webkit-hyphens: manual; }
 .konzept-teil .angebot-text > .liste:first-child { margin-top: 0; }
-.weitere { margin-top: 0; }
 @media (max-width: 680px) { .hero-bild img { aspect-ratio: 3 / 1; } } /* alle vier Personen im Bild */
+
+/* Menü: Abstände enger */
+@media (min-width: 1101px) { .nav-links a { padding-left: .55rem; padding-right: .55rem; } .kopf .innen { gap: 1.25rem; } }
+@media (min-width: 1101px) and (max-width: 1260px) { .nav-links a { font-size: .82rem; padding-left: .4rem; padding-right: .4rem; } .nav-links .nav-kontakt { margin-left: .3rem; padding-left: .9rem; padding-right: .9rem; } }
+.angebot-titel h2 { hyphens: manual; -webkit-hyphens: manual; }
